@@ -1,24 +1,25 @@
 /* ---------------------------------------------------------
    abdallahissa.github.io
-   One stylesheet for the whole site. Change things here.
+   Plain, old-style personal site. One stylesheet, no fuss.
+   Modeled after the quiet, text-first look of huyenchip.com.
    --------------------------------------------------------- */
 
 :root {
-  --ink:    #1b1b1a;
-  --muted:  #6d6c68;
-  --bg:     #fcfcfa;
-  --line:   #e3e2dc;
-  --link:   #1d5c7a;
-  --done:   #3f8a5a;
+  --ink:    #111111;
+  --muted:  #424242;
+  --bg:     #fdfdfd;
+  --line:   #e8e8e8;
+  --link:   #4d74eb;
+  --done:   #3c7a4d;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --ink:   #e9e7e1;
-    --muted: #9b9890;
-    --bg:    #15161a;
-    --line:  #2a2b30;
-    --link:  #8cc2e0;
+    --ink:   #e8e8e8;
+    --muted: #a8a8a8;
+    --bg:    #111213;
+    --line:  #2b2c2e;
+    --link:  #7fa4f5;
     --done:  #6fbb8c;
   }
 }
@@ -26,84 +27,76 @@
 * { box-sizing: border-box; }
 
 body {
-  max-width: 40rem;
+  max-width: 630px;
   margin: 0 auto;
-  padding: 3.5rem 1.35rem 5rem;
+  padding: 3rem 1.25rem 5rem;
   background: var(--bg);
   color: var(--ink);
-  font: 1.06rem/1.72 Georgia, "Iowan Old Style", "Times New Roman", serif;
-  -webkit-text-size-adjust: 100%;
+  font: 16px/24px "Lora", Georgia, "Times New Roman", serif;
 }
 
 /* --- header + nav --- */
 
-header { margin-bottom: 3.25rem; }
+header {
+  padding-bottom: 1.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--line);
+}
 
 .name {
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: .01em;
-  color: var(--ink);
+  display: inline-block;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--muted);
   text-decoration: none;
+  margin-bottom: .6rem;
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.3rem;
-  margin-top: .65rem;
+  gap: 1.1rem;
 }
 
 nav a {
-  font-size: .95rem;
-  color: var(--muted);
+  font-size: 16px;
+  color: var(--ink);
   text-decoration: none;
 }
 
-nav a:hover { color: var(--ink); text-decoration: underline; }
-nav a[aria-current="page"] { color: var(--ink); }
+nav a:hover { color: var(--link); }
+nav a[aria-current="page"] { color: var(--link); }
 
 /* --- text --- */
 
 h1 {
-  font-size: 1.95rem;
-  line-height: 1.22;
-  letter-spacing: -.012em;
-  margin: 0 0 .9rem;
-  text-wrap: balance;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 15px;
 }
 
 h2 {
-  font-size: 1.2rem;
-  letter-spacing: .01em;
-  margin: 3rem 0 .8rem;
+  font-size: 22px;
+  font-weight: 400;
+  margin: 2.5rem 0 .75rem;
 }
 
-p { margin: 0 0 1.15rem; }
+p { margin: 0 0 15px; }
 
-a { color: var(--link); text-underline-offset: 2px; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
 
 a:focus-visible, button:focus-visible {
   outline: 2px solid var(--link);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
-.lede {
-  font-size: 1.14rem;
-  line-height: 1.6;
-}
+.lede { font-size: 16px; }
 
 .dateline {
   color: var(--muted);
-  font-size: .9rem;
-  font-style: normal;
-}
-
-blockquote {
-  margin: 1.5rem 0;
-  padding-left: 1.1rem;
-  border-left: 2px solid var(--line);
-  color: var(--muted);
+  font-size: 15px;
 }
 
 img { max-width: 100%; height: auto; }
@@ -112,8 +105,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 
 /* --- lists --- */
 
-ul.plain { list-style: none; padding: 0; margin: 0; }
-ul.plain li { margin: .5rem 0; }
+ul.plain { list-style: none; padding: 0; margin: 0 0 15px; }
+ul.plain li { margin: 0 0 8px; }
 
 .posts li {
   display: flex;
@@ -122,29 +115,27 @@ ul.plain li { margin: .5rem 0; }
   gap: 1.25rem;
 }
 
-/* the List 100 markers */
-.done::before { content: "\2713"; color: var(--done); margin-right: .55rem; }
-.todo::before { content: "\2717"; color: var(--muted); margin-right: .55rem; }
-.todo { color: var(--ink); }
+.done::before { content: "\2713  "; color: var(--done); }
+.todo::before { content: "\2717  "; color: var(--muted); }
 
 /* --- footer --- */
 
 footer {
-  margin-top: 5rem;
-  padding-top: 1.2rem;
+  margin-top: 4rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: .88rem;
+  font-size: 14px;
 }
 
-footer nav { margin-top: 0; gap: 1.1rem; }
+footer nav { gap: 1rem; }
 footer a { color: var(--muted); }
-footer a:hover { color: var(--ink); }
+footer a:hover { color: var(--link); }
 
 /* --- small screens --- */
 
 @media (max-width: 30rem) {
-  body { padding-top: 2.5rem; font-size: 1.02rem; }
-  h1 { font-size: 1.7rem; }
+  body { padding-top: 2.25rem; }
+  h1 { font-size: 30px; }
   .posts li { flex-direction: column; gap: .1rem; }
 }
