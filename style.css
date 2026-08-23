@@ -1,27 +1,18 @@
 /* ---------------------------------------------------------
    abdallahissa.github.io
    Plain, old-style personal site. One stylesheet, no fuss.
-   Modeled after the quiet, text-first look of huyenchip.com.
+   Modeled after the quiet, text-first look of huyenchip.com —
+   which is always light, no dark mode, so this is too.
    --------------------------------------------------------- */
 
 :root {
+  color-scheme: light;
   --ink:    #111111;
   --muted:  #424242;
   --bg:     #fdfdfd;
   --line:   #e8e8e8;
   --link:   #4d74eb;
   --done:   #3c7a4d;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ink:   #e8e8e8;
-    --muted: #a8a8a8;
-    --bg:    #111213;
-    --line:  #2b2c2e;
-    --link:  #7fa4f5;
-    --done:  #6fbb8c;
-  }
 }
 
 * { box-sizing: border-box; }
